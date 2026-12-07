@@ -1,3 +1,4 @@
+
 package com.unpri.charactermanager.model;
 
 public class Character {
@@ -80,6 +81,18 @@ public class Character {
 
     public static int getTotalCharacterCreated() {
         return totalCharacterCreated;
+    }
+
+    // FITUR TAMBAHAN 1: Informasi karakter lebih lengkap
+    public String getDisplayInfo() {
+        return "Nama: " + name
+                + " | Role: " + type
+                + " | Level: " + level;
+    }
+
+    // FITUR TAMBAHAN 2: Memeriksa karakter level tinggi
+    public boolean isHighLevel() {
+        return level >= 50;
     }
 
     @Override
