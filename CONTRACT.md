@@ -1,156 +1,180 @@
+# CONTRACT.md
 
+# Character Manager v0.7
 
-\# CONTRACT.md
+## 1. Tujuan Project
 
-\# Character Manager v0.7
+Project ini merupakan pengembangan Character Manager v0.6 yang sebelumnya menggunakan Java Swing menjadi Character Manager v0.7 menggunakan JavaFX dan FXML.
 
+Project dikerjakan menggunakan pola MVC (Model, View, Controller).
 
+## 2. Pembagian Tugas
 
-\## 1. Tujuan Project
+### Model Manager
 
-Mengembangkan Character Manager dari Java Swing menjadi JavaFX menggunakan FXML dan pola MVC.
+Branch: `feature/model`
 
+File yang dikerjakan:
 
+- `Character.java`
+- `CharacterType.java`
+- `CharacterManager.java`
+- `ModelCheck.java`
 
-\## 2. Pembagian Tugas
+Tugas:
 
+- Mengelola data karakter.
+- Mengelola jenis karakter.
+- Mengelola daftar karakter.
+- Menghitung rata-rata level.
+- Memastikan `getAverageLevel()` menghasilkan 0 jika data kosong.
+- Membuat minimal 6 pemeriksaan pada `ModelCheck`.
+- Tidak menggunakan JavaFX atau Swing.
 
+### View Manager
 
-\### Model Manager
+Branch: `feature/view`
 
-Branch: feature/model
+File yang dikerjakan:
 
+- `CharacterView.fxml`
 
+Tugas:
 
-\- Mengelola Character.java
+- Membuat tampilan menggunakan Scene Builder.
+- Menggunakan `BorderPane`.
+- Membuat form input karakter.
+- Membuat area daftar atau kartu karakter.
+- Membuat tombol Simpan dan Reset.
+- Membuat label rata-rata level.
+- Membuat status bar.
+- Tidak memasukkan logika bisnis ke FXML.
 
-\- Mengelola CharacterType.java
+### Controller Manager
 
-\- Mengelola CharacterManager.java
+Branch: `feature/controller`
 
-\- Membuat ModelCheck.java
+File yang dikerjakan:
 
-\- Memastikan aturan bisnis berjalan dengan benar.
+- `pom.xml`
+- `CharacterManagerApp.java`
+- `CharacterController.java`
 
+Tugas:
 
+- Mengatur konfigurasi Maven dan JavaFX.
+- Memuat file FXML.
+- Menghubungkan Model dan View.
+- Membuat `initialize()`.
+- Membuat `setManager()`.
+- Membuat `handleSave()`.
+- Membuat `handleReset()`.
+- Membuat `refreshList()`.
 
-\### View Manager
+## 3. Kesepakatan FXML
 
-Branch: feature/view
+Root layout:
 
+- `BorderPane`
 
+Nama komponen (`fx:id`):
 
-\- Membuat CharacterView.fxml.
+| Komponen        | fx:id                |
+| --------------- | -------------------- |
+| Nama karakter   | `nameField`          |
+| Jenis karakter  | `typeComboBox`       |
+| Level karakter  | `levelField`         |
+| Daftar karakter | `characterContainer` |
+| Rata-rata level | `averageLevelLabel`  |
+| Status aplikasi | `statusLabel`        |
+| Tombol Simpan   | `saveButton`         |
+| Tombol Reset    | `resetButton`        |
 
-\- Mengatur tampilan menggunakan JavaFX dan Scene Builder.
+Event tombol:
 
-\- Menentukan fx:id dan tombol sesuai kesepakatan.
+- Simpan: `#handleSave`
+- Reset: `#handleReset`
 
+## 4. Kesepakatan Model
 
+Kelas yang digunakan:
 
-\### Controller Manager
+- `Character`
+- `CharacterType`
+- `CharacterManager`
 
-Branch: feature/controller
+Ketentuan:
 
+- Aturan bisnis mengikuti Model v0.6.
+- Model tidak boleh menggunakan JavaFX atau Swing.
+- `getAverageLevel()` menghasilkan 0 jika data kosong.
+- Method yang digunakan Controller harus sesuai dengan implementasi Model yang sebenarnya.
 
+## 5. Kesepakatan Controller
 
-\- Mengatur pom.xml.
+Method yang harus tersedia:
 
-\- Membuat CharacterManagerApp.java.
+- `initialize()`
+- `setManager(CharacterManager manager)`
+- `handleSave()`
+- `handleReset()`
+- `refreshList()`
 
-\- Membuat CharacterController.java.
+Controller bertugas mengatur komunikasi antara Model dan View.
 
-\- Menghubungkan Model dan View.
+## 6. Alur Aplikasi
 
-\- Mengatur aksi tombol Save dan Reset.
+1. Aplikasi dijalankan.
+2. `CharacterManagerApp` memuat FXML.
+3. Controller menerima `CharacterManager` melalui `setManager()`.
+4. Pengguna memasukkan data karakter.
+5. Pengguna menekan tombol Simpan.
+6. Controller meneruskan data ke Model.
+7. Model mengelola data karakter.
+8. Controller memperbarui daftar karakter.
+9. Rata-rata level diperbarui.
+10. Tombol Reset mengosongkan form.
 
+## 7. Aturan GitHub
 
+Branch utama:
 
-\## 3. Kesepakatan FXML
+- `main`
 
+Branch anggota:
 
+- `feature/model`
+- `feature/view`
+- `feature/controller`
 
-\- nameField
+Ketentuan:
 
-\- typeComboBox
+- Dilarang commit langsung ke `main`.
+- Minimal 5 commit bermakna setiap anggota.
+- Minimal 2 Pull Request setiap anggota.
+- PR pertama adalah skeleton.
+- PR kedua adalah final.
+- Minimal 1 approval sebelum merge.
+- Setiap anggota melakukan review silang.
+- Hasil akhir diberi tag `v0.7`.
 
-\- levelField
+## 8. Cara Menjalankan Aplikasi
 
-\- characterContainer
+Gunakan perintah:
 
-\- averageLevelLabel
-
-\- statusLabel
-
-\- saveButton
-
-\- resetButton
-
-
-
-Event:
-
-\- handleSave()
-
-\- handleReset()
-
-
-
-\## 4. Kesepakatan Model
-
-
-
-\- Character
-
-\- CharacterType
-
-\- CharacterManager
-
-\- getAverageLevel() mengembalikan 0 jika data kosong.
-
-\- Model tidak menggunakan import JavaFX atau Swing.
-
-
-
-\## 5. Kesepakatan Controller
-
-
-
-\- initialize()
-
-\- setManager()
-
-\- handleSave()
-
-\- handleReset()
-
-\- refreshList()
-
-
-
-\## 6. Git Workflow
-
-
-
-\- main sebagai branch utama.
-
-\- Setiap anggota bekerja pada branch masing-masing.
-
-\- Dilarang commit langsung ke main tanpa kesepakatan.
-
-\- Minimal 5 commit bermakna setiap anggota.
-
-\- Minimal 2 Pull Request setiap anggota.
-
-\- Setiap PR harus melalui review.
-
-
-
-\## 7. Menjalankan Aplikasi
-
-
-
+```bash
 mvn clean javafx:run
+```
 
+Aplikasi harus dapat dibuka dan tombol Simpan serta Reset harus berfungsi dengan baik.
 
+## 9. Kesepakatan Tim
 
+Semua anggota wajib:
+
+- Bekerja sesuai pembagian MVC.
+- Mengubah file sesuai tanggung jawab.
+- Melakukan commit bertahap.
+- Melakukan Pull Request.
+- Melakukan review kode.
+- Menguji aplikasi setelah integrasi.
