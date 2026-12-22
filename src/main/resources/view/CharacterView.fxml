@@ -1,5 +1,3 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
@@ -12,306 +10,264 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.unpri.charactermanager.controller.CharacterController"
-            prefWidth="1100.0"
-            prefHeight="720.0"
-            style="-fx-background-color: #F3F6FC;">
+<BorderPane
+    xmlns="http://javafx.com/javafx/21"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.unpri.charactermanager.controller.CharacterController"
+    onKeyPressed="#handleNameKey"
+    prefWidth="1100"
+    prefHeight="720"
+    style="-fx-background-color: #F1F5F9;">
 
-    <!-- HEADER -->
-    <top>
-        <HBox alignment="CENTER_LEFT"
-              spacing="18.0"
-              style="-fx-background-color: #172554; -fx-padding: 24 30 24 30;">
-
-            <VBox spacing="5.0">
-                <Label text="CHARACTER MANAGER"
-                       style="-fx-text-fill: white; -fx-font-size: 25px; -fx-font-weight: bold;"/>
-
-                <Label text="Kelola karakter game dalam satu dashboard"
-                       style="-fx-text-fill: #CBD5E1; -fx-font-size: 13px;"/>
-            </VBox>
-
-            <Region HBox.hgrow="ALWAYS"/>
-
-            <Label text="SPRINT 07  •  VERSION 0.7"
-                   style="-fx-text-fill: #BFDBFE; -fx-font-size: 12px; -fx-font-weight: bold;"/>
-        </HBox>
-    </top>
-
-    <!-- FORM / LEFT -->
-    <left>
-        <VBox prefWidth="300.0"
-              spacing="16.0"
-              style="-fx-background-color: white; -fx-padding: 24; -fx-border-color: #E2E8F0; -fx-border-width: 0 1 0 0;">
-
-            <Label text="Tambah Karakter"
-                   style="-fx-text-fill: #172554; -fx-font-size: 20px; -fx-font-weight: bold;"/>
-
-            <Label text="Lengkapi data karakter di bawah ini."
-                   style="-fx-text-fill: #64748B; -fx-font-size: 12px;"/>
-
-            <VBox spacing="7.0">
-                <Label text="Nama Karakter"
-                       style="-fx-text-fill: #334155; -fx-font-weight: bold;"/>
-
-                <TextField fx:id="nameField"
-                           promptText="Contoh: Arthur"
-                           prefHeight="40.0"
-                           style="-fx-background-radius: 7; -fx-border-radius: 7; -fx-border-color: #CBD5E1;"/>
-            </VBox>
-
-            <VBox spacing="7.0">
-                <Label text="Level"
-                       style="-fx-text-fill: #334155; -fx-font-weight: bold;"/>
-
-                <TextField fx:id="levelField"
-                           promptText="Masukkan level (1-99)"
-                           prefHeight="40.0"
-                           style="-fx-background-radius: 7; -fx-border-radius: 7; -fx-border-color: #CBD5E1;"/>
-            </VBox>
-
-            <VBox spacing="7.0">
-                <Label text="Tipe Karakter"
-                       style="-fx-text-fill: #334155; -fx-font-weight: bold;"/>
-
-                <ComboBox fx:id="typeComboBox"
-                          promptText="Pilih tipe karakter"
-                          prefWidth="250.0"
-                          prefHeight="40.0"/>
-            </VBox>
-
-            <Button text="＋  Simpan Karakter"
-                    onAction="#handleSave"
-                    maxWidth="Infinity"
-                    prefHeight="42.0"
-                    style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7; -fx-cursor: hand;"/>
-
-            <Button text="Bersihkan Form"
-                    onAction="#handleReset"
-                    maxWidth="Infinity"
-                    prefHeight="40.0"
-                    style="-fx-background-color: #E2E8F0; -fx-text-fill: #334155; -fx-font-weight: bold; -fx-background-radius: 7; -fx-cursor: hand;"/>
-
-            <Separator/>
-
-            <Label text="Panduan Tipe Karakter"
-                   style="-fx-text-fill: #172554; -fx-font-size: 15px; -fx-font-weight: bold;"/>
-
-            <VBox spacing="9.0">
-
-                <HBox alignment="CENTER_LEFT" spacing="10.0">
-                    <Label text="⚔" prefWidth="28.0"
-                           style="-fx-font-size: 18px; -fx-text-fill: #DC2626;"/>
-                    <VBox spacing="2.0">
-                        <Label text="WARRIOR"
-                               style="-fx-font-weight: bold; -fx-text-fill: #334155;"/>
-                        <Label text="Petarung jarak dekat"
-                               style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
-                    </VBox>
-                </HBox>
-
-                <HBox alignment="CENTER_LEFT" spacing="10.0">
-                    <Label text="✦" prefWidth="28.0"
-                           style="-fx-font-size: 18px; -fx-text-fill: #7C3AED;"/>
-                    <VBox spacing="2.0">
-                        <Label text="MAGE"
-                               style="-fx-font-weight: bold; -fx-text-fill: #334155;"/>
-                        <Label text="Pengguna kekuatan sihir"
-                               style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
-                    </VBox>
-                </HBox>
-
-                <HBox alignment="CENTER_LEFT" spacing="10.0">
-                    <Label text="➶" prefWidth="28.0"
-                           style="-fx-font-size: 18px; -fx-text-fill: #059669;"/>
-                    <VBox spacing="2.0">
-                        <Label text="ARCHER"
-                               style="-fx-font-weight: bold; -fx-text-fill: #334155;"/>
-                        <Label text="Penyerang jarak jauh"
-                               style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
-                    </VBox>
-                </HBox>
-
-                <HBox alignment="CENTER_LEFT" spacing="10.0">
-                    <Label text="✚" prefWidth="28.0"
-                           style="-fx-font-size: 18px; -fx-text-fill: #D97706;"/>
-                    <VBox spacing="2.0">
-                        <Label text="HEALER"
-                               style="-fx-font-weight: bold; -fx-text-fill: #334155;"/>
-                        <Label text="Pendukung dan penyembuh"
-                               style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
-                    </VBox>
-                </HBox>
-
-            </VBox>
-
-            <Region VBox.vgrow="ALWAYS"/>
-
-            <Label text="Character Manager • JavaFX"
-                   style="-fx-text-fill: #94A3B8; -fx-font-size: 10px;"/>
-        </VBox>
-    </left>
-
-    <!-- MAIN CONTENT -->
     <center>
         <ScrollPane fitToWidth="true"
+                    fitToHeight="false"
+                    pannable="true"
                     hbarPolicy="NEVER"
-                    style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;">
+                    vbarPolicy="AS_NEEDED"
+                    style="-fx-background-color: #F1F5F9;
+                           -fx-background: #F1F5F9;">
 
             <content>
-                <VBox spacing="18.0"
-                      style="-fx-padding: 25;">
+                <VBox spacing="22" fillWidth="true">
+                    <padding>
+                        <Insets top="25" right="30" bottom="30" left="30"/>
+                    </padding>
 
-                    <HBox alignment="CENTER_LEFT">
-                        <VBox spacing="4.0">
-                            <Label text="Dashboard Karakter"
-                                   style="-fx-text-fill: #172554; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+                    <!-- HEADER -->
+                    <VBox spacing="7"
+                          style="-fx-background-color: #172554;
+                                 -fx-background-radius: 15;
+                                 -fx-padding: 25;">
 
-                            <Label text="Ringkasan dan daftar karakter yang tersimpan"
-                                   style="-fx-text-fill: #64748B; -fx-font-size: 12px;"/>
-                        </VBox>
+                        <Label text="CHARACTER MANAGER"
+                               style="-fx-font-size: 27px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: white;"/>
 
-                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="Kelola karakter, level, dan role dengan mudah."
+                               style="-fx-font-size: 13px;
+                                      -fx-text-fill: #CBD5E1;"/>
 
-                        <Label text="DAFTAR KARAKTER"
-                               style="-fx-text-fill: #64748B; -fx-font-size: 10px; -fx-font-weight: bold;"/>
-                    </HBox>
+                        <Label text="SPRINT 8 - EVENT HANDLING"
+                               style="-fx-font-size: 11px;
+                                      -fx-text-fill: #93C5FD;"/>
+                    </VBox>
 
-                    <!-- SUMMARY CARDS -->
-                    <HBox spacing="12.0">
+                    <!-- STATISTIK UTAMA -->
+                    <VBox spacing="12">
+                        <Label text="Ringkasan Karakter"
+                               style="-fx-font-size: 19px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: #172554;"/>
 
-                        <VBox HBox.hgrow="ALWAYS"
-                              spacing="8.0"
-                              style="-fx-background-color: white; -fx-padding: 17; -fx-background-radius: 10; -fx-border-color: #E2E8F0; -fx-border-radius: 10;">
-
-                            <Label text="TOTAL KARAKTER"
-                                   style="-fx-text-fill: #64748B; -fx-font-size: 10px; -fx-font-weight: bold;"/>
-
-                            <Label fx:id="totalLabel"
-                                   text="0"
-                                   style="-fx-text-fill: #1D4ED8; -fx-font-size: 26px; -fx-font-weight: bold;"/>
-                        </VBox>
-
-                        <VBox HBox.hgrow="ALWAYS"
-                              spacing="8.0"
-                              style="-fx-background-color: white; -fx-padding: 17; -fx-background-radius: 10; -fx-border-color: #E2E8F0; -fx-border-radius: 10;">
-
-                            <Label text="RATA-RATA LEVEL"
-                                   style="-fx-text-fill: #64748B; -fx-font-size: 10px; -fx-font-weight: bold;"/>
-
-                            <Label fx:id="averageLabel"
-                                   text="0.0"
-                                   style="-fx-text-fill: #059669; -fx-font-size: 26px; -fx-font-weight: bold;"/>
-                        </VBox>
-                    </HBox>
-
-                    <!-- STATISTIK ROLE -->
-                    <VBox spacing="10.0">
-
-                        <Label text="Statistik Berdasarkan Role"
-                               style="-fx-text-fill: #172554; -fx-font-size: 16px; -fx-font-weight: bold;"/>
-
-                        <HBox spacing="10.0">
-
-                            <VBox HBox.hgrow="ALWAYS"
-                                  spacing="6.0"
-                                  style="-fx-background-color: white; -fx-padding: 12; -fx-background-radius: 10; -fx-border-color: #FECACA; -fx-border-radius: 10;">
-                                <Label text="WARRIOR"
-                                       style="-fx-text-fill: #64748B; -fx-font-size: 10px; -fx-font-weight: bold;"/>
-                                <Label fx:id="warriorCountLabel"
-                                       text="0"
-                                       style="-fx-text-fill: #DC2626; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+                        <HBox spacing="15">
+                            <VBox spacing="8" HBox.hgrow="ALWAYS"
+                                  style="-fx-background-color: white;
+                                         -fx-background-radius: 12;
+                                         -fx-padding: 18;">
+                                <Label text="Total Karakter"
+                                       style="-fx-text-fill: #64748B;"/>
+                                <Label fx:id="totalLabel" text="0"
+                                       style="-fx-font-size: 25px;
+                                              -fx-font-weight: bold;
+                                              -fx-text-fill: #2563EB;"/>
                             </VBox>
 
-                            <VBox HBox.hgrow="ALWAYS"
-                                  spacing="6.0"
-                                  style="-fx-background-color: white; -fx-padding: 12; -fx-background-radius: 10; -fx-border-color: #DDD6FE; -fx-border-radius: 10;">
-                                <Label text="MAGE"
-                                       style="-fx-text-fill: #64748B; -fx-font-size: 10px; -fx-font-weight: bold;"/>
-                                <Label fx:id="mageCountLabel"
-                                       text="0"
-                                       style="-fx-text-fill: #7C3AED; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+                            <VBox spacing="8" HBox.hgrow="ALWAYS"
+                                  style="-fx-background-color: white;
+                                         -fx-background-radius: 12;
+                                         -fx-padding: 18;">
+                                <Label text="Rata-rata Level"
+                                       style="-fx-text-fill: #64748B;"/>
+                                <Label fx:id="averageLabel" text="0.00"
+                                       style="-fx-font-size: 25px;
+                                              -fx-font-weight: bold;
+                                              -fx-text-fill: #059669;"/>
                             </VBox>
-
-                            <VBox HBox.hgrow="ALWAYS"
-                                  spacing="6.0"
-                                  style="-fx-background-color: white; -fx-padding: 12; -fx-background-radius: 10; -fx-border-color: #A7F3D0; -fx-border-radius: 10;">
-                                <Label text="ARCHER"
-                                       style="-fx-text-fill: #64748B; -fx-font-size: 10px; -fx-font-weight: bold;"/>
-                                <Label fx:id="archerCountLabel"
-                                       text="0"
-                                       style="-fx-text-fill: #059669; -fx-font-size: 22px; -fx-font-weight: bold;"/>
-                            </VBox>
-
-                            <VBox HBox.hgrow="ALWAYS"
-                                  spacing="6.0"
-                                  style="-fx-background-color: white; -fx-padding: 12; -fx-background-radius: 10; -fx-border-color: #FED7AA; -fx-border-radius: 10;">
-                                <Label text="HEALER"
-                                       style="-fx-text-fill: #64748B; -fx-font-size: 10px; -fx-font-weight: bold;"/>
-                                <Label fx:id="healerCountLabel"
-                                       text="0"
-                                       style="-fx-text-fill: #D97706; -fx-font-size: 22px; -fx-font-weight: bold;"/>
-                            </VBox>
-
                         </HBox>
                     </VBox>
 
-                    <!-- LEVEL TERTINGGI -->
-                    <VBox spacing="7.0"
-                          style="-fx-background-color: white; -fx-padding: 14; -fx-background-radius: 10; -fx-border-color: #BFDBFE; -fx-border-radius: 10;">
+                    <!-- STATISTIK ROLE -->
+                    <VBox spacing="12"
+                          style="-fx-background-color: white;
+                                 -fx-background-radius: 12;
+                                 -fx-padding: 20;">
 
-                        <Label text="KARAKTER DENGAN LEVEL TERTINGGI"
-                               style="-fx-text-fill: #64748B; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                        <Label text="Statistik Role"
+                               style="-fx-font-size: 18px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: #172554;"/>
+
+                        <HBox spacing="12">
+                            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                <Label text="WARRIOR"
+                                       style="-fx-text-fill: #64748B;"/>
+                                <Label fx:id="warriorCountLabel" text="0"
+                                       style="-fx-font-size: 22px;
+                                              -fx-font-weight: bold;"/>
+                            </VBox>
+
+                            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                <Label text="MAGE"
+                                       style="-fx-text-fill: #64748B;"/>
+                                <Label fx:id="mageCountLabel" text="0"
+                                       style="-fx-font-size: 22px;
+                                              -fx-font-weight: bold;"/>
+                            </VBox>
+
+                            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                <Label text="ARCHER"
+                                       style="-fx-text-fill: #64748B;"/>
+                                <Label fx:id="archerCountLabel" text="0"
+                                       style="-fx-font-size: 22px;
+                                              -fx-font-weight: bold;"/>
+                            </VBox>
+
+                            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                <Label text="HEALER"
+                                       style="-fx-text-fill: #64748B;"/>
+                                <Label fx:id="healerCountLabel" text="0"
+                                       style="-fx-font-size: 22px;
+                                              -fx-font-weight: bold;"/>
+                            </VBox>
+                        </HBox>
+
+                        <Separator/>
+
+                        <Label text="Karakter dengan Level Tertinggi"
+                               style="-fx-font-weight: bold;
+                                      -fx-text-fill: #475569;"/>
 
                         <Label fx:id="highestLevelLabel"
                                text="Belum ada karakter"
-                               style="-fx-text-fill: #2563EB; -fx-font-size: 17px; -fx-font-weight: bold;"/>
+                               style="-fx-font-size: 15px;
+                                      -fx-text-fill: #2563EB;"/>
                     </VBox>
 
-                    <!-- CHARACTER LIST -->
-                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                    <!-- FORM KARAKTER -->
+                    <VBox spacing="15"
+                          style="-fx-background-color: white;
+                                 -fx-background-radius: 12;
+                                 -fx-padding: 22;">
 
-                        <Label text="Karakter Tersimpan"
-                               style="-fx-text-fill: #172554; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                        <Label text="Form Karakter"
+                               style="-fx-font-size: 19px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: #172554;"/>
 
-                        <Region HBox.hgrow="ALWAYS"/>
+                        <VBox spacing="6">
+                            <Label text="Nama Karakter"/>
+                            <TextField fx:id="nameField"
+                                       promptText="Masukkan nama karakter..."
+                                       maxWidth="Infinity"
+                                       style="-fx-background-radius: 7;
+                                              -fx-padding: 10;"/>
+                            <Label fx:id="nameCounter" text="0/20"
+                                   style="-fx-text-fill: #64748B;
+                                          -fx-font-size: 11px;"/>
+                        </VBox>
 
-                        <Label text="Data diperbarui oleh aplikasi"
-                               style="-fx-text-fill: #94A3B8; -fx-font-size: 10px;"/>
-                    </HBox>
+                        <VBox spacing="6">
+                            <Label text="Level Karakter"/>
+                            <TextField fx:id="levelField"
+                                       promptText="Masukkan level 1-99"
+                                       maxWidth="Infinity"
+                                       style="-fx-background-radius: 7;
+                                              -fx-padding: 10;"/>
+                        </VBox>
 
-                    <VBox fx:id="characterList"
-                          spacing="10.0"
-                          style="-fx-background-color: transparent; -fx-padding: 3 5 8 3;"/>
+                        <VBox spacing="6">
+                            <Label text="Tipe Karakter"/>
+                            <ComboBox fx:id="typeComboBox"
+                                      promptText="Pilih tipe karakter"
+                                      maxWidth="Infinity"/>
+                        </VBox>
+
+                        <HBox spacing="10">
+                            <Button fx:id="saveButton"
+                                    text="Simpan Karakter"
+                                    onAction="#handleSave"
+                                    style="-fx-background-color: #2563EB;
+                                           -fx-text-fill: white;
+                                           -fx-font-weight: bold;
+                                           -fx-background-radius: 7;
+                                           -fx-padding: 10 18;"/>
+
+                            <Button text="Reset"
+                                    onAction="#handleReset"
+                                    style="-fx-background-color: #E2E8F0;
+                                           -fx-text-fill: #334155;
+                                           -fx-background-radius: 7;
+                                           -fx-padding: 10 18;"/>
+
+                            <Button fx:id="deleteButton"
+                                    text="Hapus"
+                                    onAction="#handleDelete"
+                                    style="-fx-background-color: #DC2626;
+                                           -fx-text-fill: white;
+                                           -fx-font-weight: bold;
+                                           -fx-background-radius: 7;
+                                           -fx-padding: 10 18;"/>
+                        </HBox>
+
+                        <Label fx:id="statusLabel"
+                               text="Silakan masukkan data karakter."
+                               wrapText="true"
+                               style="-fx-text-fill: #64748B;"/>
+                    </VBox>
+
+                    <!-- DAFTAR KARAKTER -->
+                    <VBox spacing="15"
+                          style="-fx-background-color: white;
+                                 -fx-background-radius: 12;
+                                 -fx-padding: 22;">
+
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label text="Daftar Karakter"
+                                   style="-fx-font-size: 19px;
+                                          -fx-font-weight: bold;
+                                          -fx-text-fill: #172554;"/>
+
+                            <Region HBox.hgrow="ALWAYS"/>
+
+                            <Label text="Filter:"
+                                   style="-fx-text-fill: #64748B;"/>
+
+                            <ComboBox fx:id="filterCombo"
+                                      onAction="#handleFilter"
+                                      prefWidth="130"/>
+                        </HBox>
+
+                        <Label fx:id="filterCountLabel"
+                               text="0 dari 0"
+                               style="-fx-text-fill: #64748B;
+                                      -fx-font-size: 12px;"/>
+
+                        <Separator/>
+
+                        <VBox fx:id="characterContainer"
+                              spacing="12"
+                              fillWidth="true"
+                              maxWidth="Infinity"/>
+                    </VBox>
+
+                    <!-- FOOTER -->
+                    <VBox spacing="5"
+                          alignment="CENTER"
+                          style="-fx-padding: 15;">
+
+                        <Label text="CHARACTER MANAGER v0.8"
+                               style="-fx-font-weight: bold;
+                                      -fx-text-fill: #64748B;"/>
+
+                        <Label text="Sprint 8 - Event Handling: Mouse, Key, Listener"
+                               style="-fx-font-size: 11px;
+                                      -fx-text-fill: #94A3B8;"/>
+                    </VBox>
 
                 </VBox>
             </content>
         </ScrollPane>
     </center>
-
-    <!-- STATUS / BOTTOM -->
-    <bottom>
-        <HBox alignment="CENTER_LEFT"
-              spacing="10.0"
-              style="-fx-background-color: white; -fx-padding: 13 25 13 25; -fx-border-color: #E2E8F0; -fx-border-width: 1 0 0 0;">
-
-            <Label text="●"
-                   style="-fx-text-fill: #16A34A; -fx-font-size: 11px;"/>
-
-            <Label text="STATUS:"
-                   style="-fx-text-fill: #64748B; -fx-font-size: 10px; -fx-font-weight: bold;"/>
-
-            <Label fx:id="statusLabel"
-                   text="Aplikasi siap digunakan."
-                   style="-fx-text-fill: #334155; -fx-font-size: 11px;"/>
-
-            <Region HBox.hgrow="ALWAYS"/>
-
-            <Label text="UNPRI • CHARACTER MANAGER v0.7"
-                   style="-fx-text-fill: #94A3B8; -fx-font-size: 10px;"/>
-        </HBox>
-    </bottom>
-
 </BorderPane>

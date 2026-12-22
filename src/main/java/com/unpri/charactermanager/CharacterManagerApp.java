@@ -12,14 +12,12 @@ public class CharacterManagerApp extends Application {
     public void start(Stage stage) throws Exception {
 
         FXMLLoader loader = new FXMLLoader(
-            getClass().getResource(
-                "/view/CharacterView.fxml"
-            )
+                getClass().getResource("/view/CharacterView.fxml")
         );
 
         Scene scene = new Scene(loader.load());
 
-        stage.setTitle("Character Manager v0.7");
+        stage.setTitle("Character Manager v0.8 - Sprint 8");
         stage.setScene(scene);
 
         stage.setWidth(1100);
