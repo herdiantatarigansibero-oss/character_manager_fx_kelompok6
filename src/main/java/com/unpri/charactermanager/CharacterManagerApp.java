@@ -1,4 +1,3 @@
-
 package com.unpri.charactermanager;
 
 import javafx.application.Application;
@@ -12,18 +11,17 @@ public class CharacterManagerApp extends Application {
     public void start(Stage stage) throws Exception {
 
         FXMLLoader loader = new FXMLLoader(
-            getClass().getResource(
-                "/view/CharacterView.fxml"
-            )
+            getClass().getResource("/view/CharacterView.fxml")
         );
 
         Scene scene = new Scene(loader.load());
 
-        stage.setTitle("Character Manager v0.7");
+        stage.setTitle("Character Manager v0.8 - TP19");
         stage.setScene(scene);
-
+        stage.setMinWidth(900);
+        stage.setMinHeight(650);
         stage.setWidth(1100);
-        stage.setHeight(720);
+        stage.setHeight(750);
 
         stage.show();
     }
