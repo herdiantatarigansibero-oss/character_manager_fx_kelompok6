@@ -7,48 +7,10 @@ public class Character {
     private int level;
     private CharacterType type;
 
-    private static int totalCharacterCreated = 0;
-
-    public Character(String name, CharacterType type, int level) {
-        validateName(name);
-        validateType(type);
-        validateLevel(level, type);
-
-        this.name = name.trim();
-        this.type = type;
+    public Character(String name, int level, CharacterType type) {
+        this.name = name;
         this.level = level;
-
-        totalCharacterCreated++;
-    }
-
-    private void validateName(String name) {
-        if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException(
-                "Nama karakter wajib diisi"
-            );
-        }
-    }
-
-    private void validateType(CharacterType type) {
-        if (type == null) {
-            throw new IllegalArgumentException(
-                "Role karakter wajib dipilih"
-            );
-        }
-    }
-
-    private void validateLevel(int level, CharacterType type) {
-        if (level < 1 || level > 99) {
-            throw new IllegalArgumentException(
-                "Level harus antara 1 sampai 99"
-            );
-        }
-
-        if (type == CharacterType.MAGE && level > 60) {
-            throw new IllegalArgumentException(
-                "MAGE tidak boleh memiliki level lebih dari 60"
-            );
-        }
+        this.type = type;
     }
 
     public String getName() {
@@ -56,8 +18,7 @@ public class Character {
     }
 
     public void setName(String name) {
-        validateName(name);
-        this.name = name.trim();
+        this.name = name;
     }
 
     public int getLevel() {
@@ -65,7 +26,6 @@ public class Character {
     }
 
     public void setLevel(int level) {
-        validateLevel(level, type);
         this.level = level;
     }
 
@@ -74,25 +34,7 @@ public class Character {
     }
 
     public void setType(CharacterType type) {
-        validateType(type);
-        validateLevel(level, type);
         this.type = type;
-    }
-
-    public static int getTotalCharacterCreated() {
-        return totalCharacterCreated;
-    }
-
-    // FITUR TAMBAHAN 1: Informasi karakter lebih lengkap
-    public String getDisplayInfo() {
-        return "Nama: " + name
-                + " | Role: " + type
-                + " | Level: " + level;
-    }
-
-    // FITUR TAMBAHAN 2: Memeriksa karakter level tinggi
-    public boolean isHighLevel() {
-        return level >= 50;
     }
 
     @Override
@@ -107,11 +49,20 @@ public class Character {
 
         Character other = (Character) obj;
 
-        return name.equalsIgnoreCase(other.name);
+        return name != null
+                && other.name != null
+                && name.equalsIgnoreCase(other.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return name == null ? 0 : name.toLowerCase().hashCode();
     }
 
     @Override
     public String toString() {
-        return name + " - " + type + " - Level " + level;
+        return "Character{name='" + name
+                + "', level=" + level
+                + ", type=" + type + "}";
     }
 }
